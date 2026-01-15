@@ -28,7 +28,7 @@ def init_tokenizer_and_llm(model_name: str):
     tokenizer = AutoTokenizer.from_pretrained(model_name)
     transformers_model = AutoModelForCausalLM.from_pretrained(model_name)
     embedding_layer = transformers_model.get_input_embeddings()
-    llm = LLM(model=model_name, enable_prompt_embeds=True)
+    llm = LLM(model=model_name, enable_prompt_embeds=True,  max_model_len=65536)
     return tokenizer, embedding_layer, llm
 
 
@@ -87,7 +87,7 @@ def batch_prompt_inference(
 
 
 def main():
-    model_name = "meta-llama/Llama-3.2-1B-Instruct"
+    model_name = "Qwen/Qwen3-4B-Instruct-2507"
     tokenizer, embedding_layer, llm = init_tokenizer_and_llm(model_name)
     single_prompt_inference(llm, tokenizer, embedding_layer)
     batch_prompt_inference(llm, tokenizer, embedding_layer)

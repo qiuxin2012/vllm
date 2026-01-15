@@ -186,7 +186,7 @@ class XPUWorker(Worker):
 
         # global all_reduce needed for overall oneccl warm up
         torch.distributed.all_reduce(
-            torch.zeros(1).xpu(), group=get_world_group().device_group
+            torch.zeros(1).cpu(), group=get_world_group().device_group
         )
 
         # Set random seed.

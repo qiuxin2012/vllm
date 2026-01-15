@@ -136,11 +136,12 @@ def xpu_platform_plugin() -> str | None:
         import intel_extension_for_pytorch  # noqa: F401
         import torch
 
-        if supports_xccl():
-            dist_backend = "xccl"
-        else:
-            dist_backend = "ccl"
-            import oneccl_bindings_for_pytorch  # noqa: F401
+        # if supports_xccl():
+        #     dist_backend = "xccl"
+        # else:
+        #     dist_backend = "ccl"
+        #     import oneccl_bindings_for_pytorch  # noqa: F401
+        dist_backend = "gloo"
 
         if hasattr(torch, "xpu") and torch.xpu.is_available():
             is_xpu = True
