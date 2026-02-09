@@ -50,12 +50,12 @@ def process_requests(llm: LLM, prompts: list[str]) -> None:
 # Create an LLM.
 def initialize_engine() -> LLM:
     llm = LLM(
-        model="Qwen/Qwen2.5-7B-Instruct-1M",
-        max_model_len=1048576,
-        tensor_parallel_size=4,
+        model="Qwen/Qwen3-4B-Instruct-2507",
+        max_model_len=65536,
+        tensor_parallel_size=1,
         enforce_eager=True,
         enable_chunked_prefill=True,
-        max_num_batched_tokens=131072,
+        # max_num_batched_tokens=4096,
     )
     return llm
 

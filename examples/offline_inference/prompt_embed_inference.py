@@ -87,7 +87,8 @@ def batch_prompt_inference(
 
 
 def main():
-    model_name = "Qwen/Qwen3-4B-Instruct-2507"
+    #model_name = "Qwen/Qwen3-4B-Instruct-2507"
+    model_name = "Qwen/Qwen3-0.6B"
     tokenizer, embedding_layer, llm = init_tokenizer_and_llm(model_name)
     single_prompt_inference(llm, tokenizer, embedding_layer)
     batch_prompt_inference(llm, tokenizer, embedding_layer)
